@@ -23,13 +23,14 @@
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Amortigage home"><img src="assets/logo.png" alt="Amortigage" width="1164" height="211"></a>
-  <nav class="links" aria-label="Main">
+  <nav class="links" id="menu" aria-label="Main">
     <a href="#plan">Payoff planner</a>
     <a href="#paths">Mortgages</a>
     <a href="#how">How it works</a>
     <a href="#faq">Questions</a>
   </nav>
   <a class="btn btn-primary nav-cta" href="#apply">Apply now</a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
 </header>
 
 <main id="main">
@@ -136,7 +137,7 @@
       <h2>Wherever you are with your home</h2>
       <p>Pick the situation that fits. Your expert matches the lender strategy to it.</p>
     </div>
-    <div class="paths">
+    <div class="paths" id="paths-list">
       <article class="path path-lg">
         <img src="assets/img/hero.jpg" alt="A white family home with a wraparound porch" width="1100" height="880" loading="lazy">
         <div class="path-body">
@@ -342,6 +343,11 @@
 </section>
 
 </main>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <div><span id="mbar-lab">Your payment</span><b id="mbar-pay">$2,818</b> <small id="mbar-per">per month</small></div>
+  <a class="btn btn-primary" href="#apply" tabindex="-1">Apply now</a>
+</div>
 
 <footer class="foot">
   <div class="wrap foot-grid">

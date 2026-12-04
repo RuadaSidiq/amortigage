@@ -85,7 +85,7 @@ function calc() {
   R = {s, f, P, pay, sim, base12, price: s.price};
 
   const payTxt = money(pay, pay < 1000 ? 2 : 0);
-  $('pay').textContent = payTxt; $('pay2').textContent = payTxt;
+  $('pay').textContent = payTxt; $('pay2').textContent = payTxt; $('mbar-pay').textContent = payTxt; $('mbar-per').textContent = f.per;
   $('pay-lab').textContent = f.label; $('pay2-lab').textContent = f.label;
   $('int').textContent = money(sim.tot);
   const months = Math.round(sim.n * 12 / f.m), end = new Date();
@@ -206,6 +206,31 @@ $('apply-form').addEventListener('submit', e => {
 });
 
 $('yr').textContent = new Date().getFullYear();
+
+// Phone menu
+const menuBtn = $('menu-btn'), menu = $('menu');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+// Sticky payment bar on phones: shows once the hero buttons scroll away, hides at the form and footer
+const mbar = $('mbar');
+const seen = new Map();
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => seen.set(e.target, e.isIntersecting));
+  const heroVisible = seen.get(document.querySelector('.cta-row'));
+  const endVisible = seen.get($('apply')) || seen.get(document.querySelector('.foot'));
+  const show = heroVisible === false && !endVisible;
+  mbar.classList.toggle('show', show);
+  mbar.setAttribute('aria-hidden', !show);
+  mbar.querySelector('a').tabIndex = show ? 0 : -1;
+});
+[document.querySelector('.cta-row'), $('apply'), document.querySelector('.foot')].forEach(el => io.observe(el));
 
 // One motion: the house fills up from empty on first view
 const wrap = document.querySelector('.house-wrap');

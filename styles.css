@@ -333,3 +333,100 @@ th:first-child,td:first-child{text-align:left}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ---------- phone polish ---------- */
+.menu-btn{display:none}
+.mbar{display:none}
+@media(max-width:1100px){
+  .menu-btn{display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-left:4px;padding:0;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);box-shadow:var(--soft-sm);cursor:pointer}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s}
+  .menu-btn[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .links{display:none;position:absolute;top:calc(100% + 8px);left:max(5vw,16px);right:max(5vw,16px);flex-direction:column;gap:2px;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--soft)}
+  .links.open{display:flex}
+  .links a{padding:14px 16px;font-size:17px;color:var(--ink);border-radius:var(--r-xs)}
+}
+@media(max-width:600px){
+  .band{padding:56px 20px}
+  .band+.band{padding-top:16px}
+  .head{margin-bottom:28px}
+  .head p,.head-p{font-size:17px;margin-top:12px}
+  h1{font-size:clamp(38px,11vw,46px)}
+  h2{font-size:clamp(28px,8.4vw,34px)}
+  .hero{padding:28px 20px 48px;gap:28px}
+  .lede{font-size:17px;margin-top:16px}
+  .cta-row{margin-top:26px;gap:10px}
+  .hero-points{margin-top:22px;gap:8px 18px;font-size:14px}
+  .hero-img img{aspect-ratio:4/3.6}
+  .nav-cta{display:none}
+  .menu-btn{margin-left:auto}
+
+  /* equity: house first, sliders after */
+  .equity{gap:16px}
+  .stage{order:-1}
+  .own b{font-size:46px}
+  .readout b{font-size:26px}
+
+  /* mortgage types: swipeable cards */
+  .paths{display:grid;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none;grid-template-rows:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 22px;scroll-padding:0 20px;scrollbar-width:none}
+  .paths::-webkit-scrollbar{display:none}
+  .path,.path-lg{grid-row:auto;scroll-snap-align:start;grid-template-columns:minmax(0,1fr);align-content:start;gap:0;padding:8px 8px 18px;margin:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--soft-sm)}
+  .path img,.path-lg img{aspect-ratio:16/10;border-radius:16px;box-shadow:none}
+  .path-body,.path-lg .path-body{padding:16px 10px 0}
+  .path-lg h3,.path h3{font-size:20px}
+  .path-lg p,.path p{font-size:15.5px;margin:8px 0 12px}
+  .path-lg .ticks{gap:8px;font-size:15px}
+  .path-lg .btn{margin-top:16px;width:100%}
+
+  /* planner */
+  .plan-controls{gap:20px}
+  .seg-col{flex-direction:row;flex-wrap:wrap}
+  .seg-col label{flex:1 1 40%}
+  .seg-col label:nth-of-type(3),.seg-col label:nth-of-type(5){flex-basis:55%}
+  .seg-col span{justify-content:center;padding:0 10px}
+  .stats>div{flex:1 1 30%;padding:14px 14px}
+  .stats .stat-main{padding:18px}
+  .stats dt{font-size:12px}
+  .stats dd{font-size:17px}
+  .stats .stat-main dd{font-size:46px}
+  .beads-title{font-size:17px}
+
+  /* how it works: photo first */
+  .how{gap:28px}
+  .how-photo{order:-1}
+  .how-photo img{aspect-ratio:16/11}
+  .steps{margin-top:24px}
+  .steps li{grid-template-columns:40px minmax(0,1fr);gap:16px;padding:18px 0}
+  .knob{width:40px;height:40px;font-size:16px}
+
+  /* comparison */
+  .vs-col{padding:22px 18px}
+  .vs-col h3{margin-bottom:12px}
+  .vs-col li{font-size:15.5px;padding:11px 0}
+
+  /* faq */
+  .qa summary{font-size:16.5px;min-height:58px}
+
+  /* apply */
+  .apply{gap:24px}
+  .apply .ticks{margin-top:20px}
+  .mini{margin-top:22px}
+  .form{padding:20px 16px;gap:16px}
+  .seg-wrap{display:grid;grid-template-columns:1fr 1fr}
+  .seg-wrap legend{grid-column:1/-1}
+  .pair:first-of-type{grid-template-columns:1fr 1fr}
+  .form .btn{width:100%}
+
+  /* footer */
+  .foot{padding:44px 20px 110px}
+  .foot-grid{gap:28px 20px}
+  .legal{margin-top:32px;flex-direction:column}
+
+  /* sticky payment bar */
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;z-index:25;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);box-shadow:0 14px 36px -10px var(--sd),var(--soft-sm);transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .mbar.show{transform:none}
+  .mbar span{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .mbar b{font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .mbar small{font-size:13px;color:var(--muted)}
+  .mbar .btn{min-height:44px;padding:0 18px}
+}
