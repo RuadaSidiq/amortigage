@@ -28,3 +28,9 @@ Then open http://localhost:8000.
 - Connect the apply form (`#apply-form` in `app.js`) to a backend or form service. It only validates right now.
 - Add your brokerage licence numbers, phone and email to the footer.
 - Add real client reviews, if you want them, from a source you can link to.
+
+## Design
+
+Claymorphism: soft, raised clay surfaces in the brand's sky blue, with pressed-in inputs. Headings use Urbanist and body text uses DM Sans (Google Fonts).
+
+Photos are from [Unsplash](https://unsplash.com/license) and stored in `assets/img/`.

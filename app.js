@@ -11,6 +11,7 @@ const FREQ = {
   weekly:      {m: 52, label: 'Weekly payment'},
   accweekly:   {m: 52, acc: 4, label: 'Accelerated weekly payment'}
 };
+const PER = {monthly: 'per month', biweekly: 'every two weeks', accbiweekly: 'every two weeks', weekly: 'per week', accweekly: 'per week'};
 const IDS = ['price', 'down', 'rate', 'years', 'freq', 'extra', 'comp'];
 const DEFAULTS = {price: 650000, down: 130000, rate: 4.29, years: 25, freq: 'monthly', extra: 0, comp: 'ca'};
 const KEY = 'amortigage-calc';
@@ -101,6 +102,10 @@ function show(r) {
   }
   const end = ymd(r.sim.n, r.m);
   $('pay').textContent = money(r.pay, r.pay < 1000 ? 2 : 0);
+  $('hero-pay').textContent = $('pay').textContent;
+  $('hero-per').textContent = PER[$('freq').value];
+  const pr = num('price');
+  $('hero-sum').textContent = money(pr) + ' home, ' + (pr ? Math.round(num('down') / pr * 100) : 0) + '% down, ' + num('rate') + '%';
   $('int').textContent = money(r.sim.tot);
   $('free').textContent = end.date;
   $('free').title = 'In ' + span(end.months);
@@ -142,8 +147,8 @@ function draw() {
   const every = ys.length <= 10 ? (narrow ? 2 : 1) : narrow ? 10 : 5;
   ys.forEach((y, k) => {
     const x = L + k * slot + (slot - bw) / 2, yp = Y(y.p), yi = Y(y.p + y.i);
-    s += '<rect x="' + x + '" y="' + yp + '" width="' + bw + '" height="' + (T + ph - yp) + '" fill="var(--blue)"><title>Year ' + (k + 1) + ' principal ' + money(y.p) + '</title></rect>';
-    s += '<rect x="' + x + '" y="' + yi + '" width="' + bw + '" height="' + Math.max(0, yp - yi - 1) + '" fill="var(--grey)"><title>Year ' + (k + 1) + ' interest ' + money(y.i) + '</title></rect>';
+    s += '<rect x="' + x + '" y="' + yp + '" width="' + bw + '" height="' + (T + ph - yp) + '" rx="' + Math.min(5, bw / 3) + '" fill="var(--blue)"><title>Year ' + (k + 1) + ' principal ' + money(y.p) + '</title></rect>';
+    s += '<rect x="' + x + '" y="' + yi + '" width="' + bw + '" height="' + Math.max(0, yp - yi - 1) + '" rx="' + Math.min(5, bw / 3) + '" fill="var(--grey)"><title>Year ' + (k + 1) + ' interest ' + money(y.i) + '</title></rect>';
     if (k === 0 || (k + 1) % every === 0) s += '<text x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + (k === 0 ? 'Year 1' : k + 1) + '</text>';
   });
   svg.innerHTML = s;

@@ -4,16 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amortigage Mortgages</title>
-<meta name="description" content="Amortigage: see exactly how your mortgage pays down, then let us compare lenders and negotiate your rate.">
+<meta name="description" content="Amortigage: see exactly how your mortgage pays down, then let a licensed expert compare lenders and negotiate your rate.">
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="nav band-x">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refi" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5M5 3.5v4h4M19 20.5v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M4 19h16M7 15.5V12M12 15.5V8M17 15.5V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 12h9M17.5 12v3M20.5 12v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
   <a class="brand" href="#top" aria-label="Amortigage home"><img src="assets/logo.png" alt="Amortigage" width="1164" height="211"></a>
   <nav class="links" aria-label="Main">
     <a href="#calculator">Calculator</a>
@@ -27,159 +36,194 @@
 <main id="top">
 
 <section class="hero band">
-  <div class="hero-head">
-    <div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <h1>See every payment before you sign</h1>
-      <p class="lede">Amortigage shows you how your mortgage pays down, payment by payment. Then a licensed expert compares lenders for you and negotiates your rate.</p>
+      <p class="lede">Amortigage shows how your mortgage pays down, payment by payment. Then a licensed expert compares lenders for you and negotiates your rate.</p>
       <div class="cta-row">
         <a class="btn btn-solid" href="#apply">Start your application</a>
-        <a class="btn btn-line" href="#how">See how it works</a>
+        <a class="btn btn-soft" href="#calculator">Try the calculator</a>
       </div>
-    </div>
-    <div class="goals" role="group" aria-label="What do you need?">
       <p class="goals-q">What do you need?</p>
-      <a class="goal" href="#mortgages" data-goal="buy"><strong>Buy a home</strong><span>Pre-approval and purchase</span></a>
-      <a class="goal" href="#mortgages" data-goal="refi"><strong>Refinance</strong><span>Lower payments or use equity</span></a>
-      <a class="goal" href="#mortgages" data-goal="renew"><strong>Renew</strong><span>Shop your renewal offer</span></a>
-      <a class="goal" href="#mortgages" data-goal="heloc"><strong>Home equity line</strong><span>Borrow as you need it</span></a>
+      <div class="goals">
+        <a class="goal" href="#mortgages" data-goal="buy"><span class="ico"><svg><use href="#i-home"/></svg></span>Buy a home</a>
+        <a class="goal" href="#mortgages" data-goal="refi"><span class="ico"><svg><use href="#i-refi"/></svg></span>Refinance</a>
+        <a class="goal" href="#mortgages" data-goal="renew"><span class="ico"><svg><use href="#i-cal"/></svg></span>Renew</a>
+        <a class="goal" href="#mortgages" data-goal="heloc"><span class="ico"><svg><use href="#i-line"/></svg></span>Home equity line</a>
+      </div>
     </div>
+    <figure class="hero-art">
+      <div class="arch"><img src="assets/img/hero.jpg" alt="A white family home with a wraparound porch on a sunny day" width="1100" height="880" fetchpriority="high"></div>
+      <a class="chip chip-pay" href="#calculator">
+        <span class="chip-lab">Your payment</span>
+        <b id="hero-pay">$2,818</b><span id="hero-per">per month</span>
+        <small id="hero-sum">$650,000 home, 20% down, 4.29%</small>
+      </a>
+      <div class="chip chip-key"><span class="ico ico-sun"><svg><use href="#i-key"/></svg></span><span>Pre-approval with a rate hold</span></div>
+    </figure>
   </div>
-
-  <div class="calc" id="calculator">
-    <form class="inputs" id="calc-form" autocomplete="off">
-      <h2 class="calc-title">Mortgage calculator</h2>
-      <label class="field"><span>Home price</span>
-        <span class="money"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="650000"></span></label>
-      <label class="field"><span>Down payment <em id="down-pct">20%</em></span>
-        <span class="money"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="130000"></span></label>
-      <div class="pair">
-        <label class="field"><span>Interest rate</span>
-          <span class="pct"><input id="rate" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="4.29"></span></label>
-        <label class="field"><span>Amortization</span>
-          <select id="years">
-            <option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option>
-            <option value="25" selected>25 years</option><option value="30">30 years</option>
-          </select></label>
-      </div>
-      <label class="field"><span>Payment frequency</span>
-        <select id="freq">
-          <option value="monthly" selected>Monthly</option>
-          <option value="biweekly">Bi-weekly</option>
-          <option value="accbiweekly">Accelerated bi-weekly</option>
-          <option value="weekly">Weekly</option>
-          <option value="accweekly">Accelerated weekly</option>
-        </select></label>
-      <label class="field"><span>Extra on each payment</span>
-        <span class="money"><input id="extra" type="number" inputmode="decimal" min="0" step="25" value="0"></span></label>
-      <label class="field"><span>Interest compounding</span>
-        <select id="comp">
-          <option value="ca" selected>Semi-annual (Canadian fixed)</option>
-          <option value="mo">Monthly (variable, US style)</option>
-        </select></label>
-      <p class="warn" id="warn" hidden></p>
-      <button class="btn btn-quiet" type="button" id="reset">Reset</button>
-    </form>
-
-    <div class="result" aria-live="polite">
-      <div class="figures">
-        <div class="big">
-          <span class="lab" id="pay-lab">Monthly payment</span>
-          <output id="pay" class="pay">$0</output>
-        </div>
-        <dl class="facts">
-          <div><dt>Mortgage amount</dt><dd id="amt">$0</dd></div>
-          <div><dt>Total interest</dt><dd id="int">$0</dd></div>
-          <div><dt>Mortgage-free</dt><dd id="free">-</dd></div>
-          <div id="ins-row" hidden><dt>Default insurance</dt><dd id="ins">$0</dd></div>
-        </dl>
-      </div>
-      <p class="save" id="save" hidden></p>
-      <div class="chart-head">
-        <h3 id="finding">Where each year's payments go</h3>
-        <p class="key"><i class="k-p"></i>Principal <i class="k-i"></i>Interest</p>
-      </div>
-      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Principal and interest paid each year"></svg></div>
-      <details class="sched">
-        <summary>Year-by-year schedule</summary>
-        <div class="sched-bar"><button class="btn btn-quiet" type="button" id="copy">Copy as CSV</button><span id="copied" role="status"></span></div>
-        <div class="scroll">
-          <table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="rows"></tbody></table>
-        </div>
-      </details>
-    </div>
-  </div>
-  <p class="fine">Estimates only. Rates shown are examples, not offers. Default insurance follows Canadian rules for down payments under 20%.</p>
 </section>
 
-<section class="band tint" id="mortgages">
+<section class="band calc-band" id="calculator">
   <div class="wrap">
-    <h2>A mortgage for where you are now</h2>
-    <p class="sub">Tell us the goal and we'll match the lender strategy to it.</p>
+    <div class="sec-head">
+      <h2>Mortgage calculator</h2>
+      <p class="sub">Change any number and the payment, payoff date and yearly split update as you type.</p>
+    </div>
+    <div class="calc slab">
+      <form class="inputs" id="calc-form" autocomplete="off">
+        <label class="field"><span>Home price</span>
+          <span class="money"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="650000"></span></label>
+        <label class="field"><span>Down payment <em id="down-pct">20%</em></span>
+          <span class="money"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="130000"></span></label>
+        <div class="pair">
+          <label class="field"><span>Interest rate</span>
+            <span class="pct"><input id="rate" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="4.29"></span></label>
+          <label class="field"><span>Amortization</span>
+            <select id="years">
+              <option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option>
+              <option value="25" selected>25 years</option><option value="30">30 years</option>
+            </select></label>
+        </div>
+        <label class="field"><span>Payment frequency</span>
+          <select id="freq">
+            <option value="monthly" selected>Monthly</option>
+            <option value="biweekly">Bi-weekly</option>
+            <option value="accbiweekly">Accelerated bi-weekly</option>
+            <option value="weekly">Weekly</option>
+            <option value="accweekly">Accelerated weekly</option>
+          </select></label>
+        <label class="field"><span>Extra on each payment</span>
+          <span class="money"><input id="extra" type="number" inputmode="decimal" min="0" step="25" value="0"></span></label>
+        <label class="field"><span>Interest compounding</span>
+          <select id="comp">
+            <option value="ca" selected>Semi-annual (Canadian fixed)</option>
+            <option value="mo">Monthly (variable, US style)</option>
+          </select></label>
+        <p class="warn" id="warn" hidden></p>
+        <button class="btn btn-soft btn-sm" type="button" id="reset">Reset</button>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="figures">
+          <div class="big">
+            <span class="lab" id="pay-lab">Monthly payment</span>
+            <output id="pay" class="pay">$0</output>
+          </div>
+          <dl class="facts">
+            <div><dt>Mortgage amount</dt><dd id="amt">$0</dd></div>
+            <div><dt>Total interest</dt><dd id="int">$0</dd></div>
+            <div><dt>Mortgage-free</dt><dd id="free">-</dd></div>
+            <div id="ins-row" hidden><dt>Default insurance</dt><dd id="ins">$0</dd></div>
+          </dl>
+        </div>
+        <p class="save" id="save" hidden></p>
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 id="finding">Where each year's payments go</h3>
+            <p class="key"><i class="k-p"></i>Principal <i class="k-i"></i>Interest</p>
+          </div>
+          <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Principal and interest paid each year"></svg></div>
+        </div>
+        <details class="sched">
+          <summary>Year-by-year schedule</summary>
+          <div class="sched-bar"><button class="btn btn-soft btn-sm" type="button" id="copy">Copy as CSV</button><span id="copied" role="status"></span></div>
+          <div class="scroll">
+            <table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="rows"></tbody></table>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p class="fine">Estimates only. Rates shown are examples, not offers. Default insurance follows Canadian rules for down payments under 20%.</p>
+  </div>
+</section>
+
+<section class="band" id="mortgages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A mortgage for where you are now</h2>
+      <p class="sub">Tell us the goal and we'll match the lender strategy to it.</p>
+    </div>
     <div class="tabs" role="tablist" aria-label="Mortgage types">
-      <button role="tab" id="t-buy" aria-controls="p-buy" aria-selected="true">Buy</button>
-      <button role="tab" id="t-refi" aria-controls="p-refi" aria-selected="false" tabindex="-1">Refinance</button>
-      <button role="tab" id="t-renew" aria-controls="p-renew" aria-selected="false" tabindex="-1">Renew</button>
-      <button role="tab" id="t-heloc" aria-controls="p-heloc" aria-selected="false" tabindex="-1">Home equity line</button>
+      <button role="tab" id="t-buy" aria-controls="p-buy" aria-selected="true"><svg><use href="#i-home"/></svg>Buy</button>
+      <button role="tab" id="t-refi" aria-controls="p-refi" aria-selected="false" tabindex="-1"><svg><use href="#i-refi"/></svg>Refinance</button>
+      <button role="tab" id="t-renew" aria-controls="p-renew" aria-selected="false" tabindex="-1"><svg><use href="#i-cal"/></svg>Renew</button>
+      <button role="tab" id="t-heloc" aria-controls="p-heloc" aria-selected="false" tabindex="-1"><svg><use href="#i-line"/></svg>Home equity line</button>
     </div>
-    <div class="panels">
-      <article class="panel" role="tabpanel" id="p-buy" aria-labelledby="t-buy">
-        <div><h3>Buy knowing what you can afford</h3>
-          <p>First home, a bigger one or a rental: we get you pre-approved, so you can make an offer with a firm budget and a rate held for you.</p>
-          <a class="btn btn-solid" href="#apply">Get pre-approved</a></div>
+    <article class="panel slab" role="tabpanel" id="p-buy" aria-labelledby="t-buy">
+      <div class="photo"><img src="assets/img/buy.jpg" alt="A small model house next to a set of house keys" width="900" height="675" loading="lazy"></div>
+      <div class="panel-body">
+        <h3>Buy knowing what you can afford</h3>
+        <p>First home, a bigger one or a rental: we get you pre-approved, so you can make an offer with a firm budget and a rate held for you.</p>
         <ul class="ticks"><li>A pre-approval with a rate hold while you shop</li><li>Lender options beyond your own bank</li><li>Help with down payment and insurance rules</li><li>One expert from application to closing day</li></ul>
-      </article>
-      <article class="panel" role="tabpanel" id="p-refi" aria-labelledby="t-refi" hidden>
-        <div><h3>Refinance with the full cost in view</h3>
-          <p>Lower your rate, roll high-interest debt into your mortgage or free up equity. We show the break penalty and the savings side by side before you decide.</p>
-          <a class="btn btn-solid" href="#apply">Check if it's worth it</a></div>
+        <a class="btn btn-solid" href="#apply">Get pre-approved</a>
+      </div>
+    </article>
+    <article class="panel slab" role="tabpanel" id="p-refi" aria-labelledby="t-refi" hidden>
+      <div class="photo"><img src="assets/img/refinance.jpg" alt="Mortgage paperwork, a calculator and a pen on a desk" width="900" height="675" loading="lazy"></div>
+      <div class="panel-body">
+        <h3>Refinance with the full cost in view</h3>
+        <p>Lower your rate, roll high-interest debt into your mortgage or free up equity. We show the break penalty and the savings side by side before you decide.</p>
         <ul class="ticks"><li>Penalty, fees and new payment compared</li><li>Debt consolidation into one lower payment</li><li>Equity for renovations or investments</li><li>A straight answer when staying put is better</li></ul>
-      </article>
-      <article class="panel" role="tabpanel" id="p-renew" aria-labelledby="t-renew" hidden>
-        <div><h3>Don't just sign the renewal letter</h3>
-          <p>Renewal is the one time you can switch lenders without a penalty. We put your lender's offer against the market and negotiate before your term ends.</p>
-          <a class="btn btn-solid" href="#apply">Review my renewal</a></div>
+        <a class="btn btn-solid" href="#apply">Check if it's worth it</a>
+      </div>
+    </article>
+    <article class="panel slab" role="tabpanel" id="p-renew" aria-labelledby="t-renew" hidden>
+      <div class="photo"><img src="assets/img/renew.jpg" alt="A person signing a document with a pen" width="900" height="675" loading="lazy"></div>
+      <div class="panel-body">
+        <h3>Don't just sign the renewal letter</h3>
+        <p>Renewal is the one time you can switch lenders without a penalty. We put your lender's offer against the market and negotiate before your term ends.</p>
         <ul class="ticks"><li>Start up to 120 days before your renewal date</li><li>Your current offer checked against other lenders</li><li>Switch or stay, with the numbers to back it</li><li>No new down payment needed to switch</li></ul>
-      </article>
-      <article class="panel" role="tabpanel" id="p-heloc" aria-labelledby="t-heloc" hidden>
-        <div><h3>Borrow against your home, only when you need to</h3>
-          <p>A home equity line of credit lets you draw and repay as you go, paying interest only on what you use. We compare limits, rates and terms for you.</p>
-          <a class="btn btn-solid" href="#apply">Explore a HELOC</a></div>
+        <a class="btn btn-solid" href="#apply">Review my renewal</a>
+      </div>
+    </article>
+    <article class="panel slab" role="tabpanel" id="p-heloc" aria-labelledby="t-heloc" hidden>
+      <div class="photo"><img src="assets/img/heloc.jpg" alt="A modern townhouse lit up at dusk" width="900" height="675" loading="lazy"></div>
+      <div class="panel-body">
+        <h3>Borrow against your home, only when you need to</h3>
+        <p>A home equity line of credit lets you draw and repay as you go, paying interest only on what you use. We compare limits, rates and terms for you.</p>
         <ul class="ticks"><li>Interest only on the amount you draw</li><li>Variable-rate options compared</li><li>Clear limits and repayment rules up front</li><li>Good for renovations or a safety net</li></ul>
-      </article>
-    </div>
+        <a class="btn btn-solid" href="#apply">Explore a HELOC</a>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="band" id="how">
-  <div class="wrap">
-    <h2>One application, start to keys</h2>
-    <p class="sub">A licensed expert does the lender shopping and the paperwork, so you always know the next step.</p>
-    <ol class="route">
-      <li><span class="stop" aria-hidden="true"></span><h3>Apply online</h3><p>Tell us about your goal, income and the property in a short online application. Your information stays private.</p></li>
-      <li><span class="stop" aria-hidden="true"></span><h3>We compare and negotiate</h3><p>Your expert takes your file to multiple lenders and explains the best options in plain language, with the amortization for each.</p></li>
-      <li><span class="stop" aria-hidden="true"></span><h3>Close and stay covered</h3><p>Once you accept, we work with your lawyer through closing and stay on call for renewals, refinances and questions.</p></li>
-    </ol>
+  <div class="wrap how">
+    <div class="how-photo"><img src="assets/img/team.jpg" alt="Two colleagues celebrating at a desk with a laptop" width="1000" height="667" loading="lazy"></div>
+    <div>
+      <h2>One application, start to keys</h2>
+      <p class="sub">A licensed expert does the lender shopping and the paperwork, so you always know the next step.</p>
+      <ol class="route">
+        <li><span class="bead">1</span><div><h3>Apply online</h3><p>Tell us about your goal, income and the property in a short online application. Your information stays private.</p></div></li>
+        <li><span class="bead">2</span><div><h3>We compare and negotiate</h3><p>Your expert takes your file to multiple lenders and explains the best options in plain language, with the amortization for each.</p></div></li>
+        <li><span class="bead">3</span><div><h3>Close and stay covered</h3><p>Once you accept, we work with your lawyer through closing and stay on call for renewals, refinances and questions.</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section class="band deep">
-  <div class="wrap compare">
-    <div>
-      <h2>Amortigage or your bank?</h2>
-      <p class="sub">A bank can only offer its own products. We shop across lenders and work for you.</p>
-      <a class="btn btn-white" href="#apply">Compare my options</a>
-    </div>
-    <div class="scroll">
-      <table class="vs stack">
-        <thead><tr><th></th><th>Amortigage</th><th>One bank</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Lender choice</th><td>Many lenders compete for your file</td><td>Only that bank's products</td></tr>
-          <tr><th scope="row">Applying</th><td>Online, any time</td><td>Branch visits in business hours</td></tr>
-          <tr><th scope="row">Advice</th><td>A broker who works for you</td><td>A specialist who works for the bank</td></tr>
-          <tr><th scope="row">Your payments</th><td>Full amortization shown for each offer</td><td>A payment amount on a form</td></tr>
-          <tr><th scope="row">After closing</th><td>Help at renewal and refinance</td><td>Usually a renewal letter</td></tr>
-        </tbody>
-      </table>
+<section class="band">
+  <div class="wrap">
+    <div class="compare">
+      <div>
+        <h2>Amortigage or your bank?</h2>
+        <p class="sub">A bank can only offer its own products. We shop across lenders and work for you.</p>
+        <a class="btn btn-white" href="#apply">Compare my options</a>
+      </div>
+      <div class="scroll">
+        <table class="vs stack">
+          <thead><tr><th></th><th>Amortigage</th><th>One bank</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lender choice</th><td>Many lenders compete for your file</td><td>Only that bank's products</td></tr>
+            <tr><th scope="row">Applying</th><td>Online, any time</td><td>Branch visits in business hours</td></tr>
+            <tr><th scope="row">Advice</th><td>A broker who works for you</td><td>A specialist who works for the bank</td></tr>
+            <tr><th scope="row">Your payments</th><td>Full amortization shown for each offer</td><td>A payment amount on a form</td></tr>
+            <tr><th scope="row">After closing</th><td>Help at renewal and refinance</td><td>Usually a renewal letter</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
@@ -189,10 +233,10 @@
     <div>
       <h2>Questions people ask first</h2>
       <p class="sub">Anything specific to your situation, ask your Amortigage expert.</p>
-      <a class="btn btn-line" href="#apply">Talk to an expert</a>
+      <a class="btn btn-soft" href="#apply">Talk to an expert</a>
     </div>
     <div class="qa">
-      <details open><summary>What is amortization?</summary><p>It is the total time it would take to pay off your mortgage completely, usually 25 or 30 years. Each payment covers that period's interest first; the rest goes to principal. Early on, most of your payment is interest. The calculator above shows the moment that flips.</p></details>
+      <details open><summary>What is amortization?</summary><p>It is the total time it would take to pay off your mortgage completely, usually 25 or 30 years. Each payment covers that period's interest first; the rest goes to principal. Early on, most of your payment is interest. The calculator above shows the year that flips.</p></details>
       <details><summary>How is amortization different from my term?</summary><p>The term is how long your current rate and contract last, often 3 or 5 years. At the end of each term you renew, possibly with a new rate or lender, while the amortization keeps counting down.</p></details>
       <details><summary>Do accelerated payments really save money?</summary><p>Yes. Accelerated bi-weekly takes your monthly payment, halves it and charges it 26 times a year. That adds up to one extra monthly payment each year, all of it going to principal, which cuts years off the amortization.</p></details>
       <details><summary>What is mortgage default insurance?</summary><p>In Canada, if your down payment is under 20% of the price, the lender requires default insurance. The premium, from 2.8% to 4% of the loan, is usually added to your mortgage. The calculator includes it automatically.</p></details>
@@ -202,9 +246,9 @@
   </div>
 </section>
 
-<section class="band tint" id="apply">
-  <div class="wrap apply">
-    <div>
+<section class="band" id="apply">
+  <div class="wrap apply slab">
+    <div class="apply-copy">
       <h2>Ready to find your rate?</h2>
       <p class="sub">Start with a few details. An Amortigage expert will follow up to finish your application.</p>
       <ul class="ticks"><li>About five minutes</li><li>No obligation</li><li>One credit check later, only with your permission</li></ul>
@@ -243,7 +287,7 @@
   </div>
   <div class="wrap legal">
     <p>Brokerage licence numbers and contact details go here before launch.</p>
-    <p>© <span id="yr">2026</span> Amortigage. All rights reserved.</p>
+    <p>Photos from Unsplash. © <span id="yr">2026</span> Amortigage. All rights reserved.</p>
   </div>
 </footer>
 
