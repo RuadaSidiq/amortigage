@@ -34,16 +34,35 @@
 
 <main id="main">
 
-<!-- HERO: copy and controls on navy, photo with the equity panel on the right -->
+<!-- HERO: white, text on one side, photo on the other -->
 <section class="hero" id="top">
   <div class="hero-copy">
     <h1>Watch your home become yours</h1>
-    <p class="lede">Every payment moves a little more of your home from the lender to you. Set your numbers, drag through the years, then let a licensed Amortigage expert find the rate that gets you there faster.</p>
+    <p class="lede">Every payment moves a little more of your home from the lender to you. See exactly how it happens, then let a licensed Amortigage expert find the rate that gets you there faster.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#apply">Start your application</a>
-      <a class="btn btn-ghost" href="#plan">Open the payoff planner</a>
+      <a class="btn btn-secondary" href="#equity">See your numbers</a>
     </div>
-    <form class="tray" id="tray" autocomplete="off" aria-label="Your mortgage">
+    <ul class="hero-points">
+      <li>One application, many lenders</li>
+      <li>Licensed experts, no obligation</li>
+    </ul>
+  </div>
+  <figure class="hero-img">
+    <img src="assets/img/hero-tall.jpg" alt="A modern two-storey home with lit windows at dusk" width="1100" height="1375" fetchpriority="high">
+  </figure>
+</section>
+
+<!-- EQUITY: sliders and the equity house -->
+<section class="band band-tint" id="equity">
+  <div class="wrap">
+    <div class="head">
+      <h2>See how fast it becomes yours</h2>
+      <p>Set your price, down payment and rate, then drag through the years to watch your share of the home grow.</p>
+    </div>
+    <div class="equity">
+      <div class="tray-card">
+        <form class="tray" id="tray" autocomplete="off" aria-label="Your mortgage">
       <div class="slide">
         <label for="price">Home price</label><output id="price-out" for="price">$650,000</output>
         <input type="range" id="price" min="100000" max="2500000" step="5000" value="650000">
@@ -64,11 +83,8 @@
         <label><input type="radio" name="years" value="30"><span>30 yrs</span></label>
       </fieldset>
     </form>
-  </div>
-
-  <div class="hero-visual">
-    <img class="hero-photo" src="assets/img/hero-tall.jpg" alt="A modern two-storey home with lit windows at dusk" width="1100" height="1375" fetchpriority="high">
-    <div class="stage" aria-live="polite">
+      </div>
+      <div class="stage" aria-live="polite">
       <div class="stage-top">
         <div class="own">
           <span>You own</span>
@@ -108,6 +124,7 @@
         <div><span id="pay-lab">Monthly payment</span><b id="pay">$2,818</b></div>
         <a class="btn btn-primary btn-sm" href="#apply">Get this rate checked<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+    </div>
     </div>
   </div>
 </section>
