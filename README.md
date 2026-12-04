@@ -12,7 +12,7 @@ Then open http://localhost:8000.
 
 ## Files
 
-- `index.html`: page content (hero, calculator, mortgage types, how it works, comparison, FAQ, apply form, footer)
+- `index.html`: page content (equity house hero, mortgage types, payoff planner, how it works, bank comparison, FAQ, apply form, footer)
 - `styles.css`: layout and theme (light and dark, brand blue `#095392`, grey `#8a8e93`)
 - `app.js`: amortization math, chart, schedule, tabs and form validation
 - `assets/`: logo and house mark
@@ -31,6 +31,10 @@ Then open http://localhost:8000.
 
 ## Design
 
-Claymorphism: soft, raised clay surfaces in the brand's sky blue, with pressed-in inputs. Headings use Urbanist and body text uses DM Sans (Google Fonts).
+Claymorphism: soft, raised clay surfaces in a periwinkle blue, with pressed-in wells for inputs. Headings use Lexend and body text uses Nunito Sans (Google Fonts).
+
+- **Equity house (hero):** a clay house that fills with brand blue as you own more of your home. Drag the year slider to scrub through the mortgage. Price, down payment, rate and amortization sliders sit beside it.
+- **Payoff planner:** payment frequency, extra payments and compounding. One bead per year of the amortization; years you no longer pay turn yellow. Includes a principal vs interest chart and a year-by-year schedule you can copy as CSV.
+- Both tools share one set of numbers, remembered in the browser.
 
 Photos are from [Unsplash](https://unsplash.com/license) and stored in `assets/img/`.
