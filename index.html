@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,17 +29,20 @@
     <a href="#how">How it works</a>
     <a href="#faq">Questions</a>
   </nav>
-  <a class="btn btn-blue nav-cta" href="#apply">Apply now</a>
+  <a class="btn btn-primary nav-cta" href="#apply">Apply now</a>
 </header>
 
 <main id="main">
 
-<!-- HERO: the equity house -->
+<!-- HERO: copy and controls on navy, photo with the equity panel on the right -->
 <section class="hero" id="top">
   <div class="hero-copy">
     <h1>Watch your home become yours</h1>
-    <p class="lede">Every payment moves a little more of your home from the lender to you. Set your numbers and drag through the years to see it happen, then let a licensed Amortigage expert find the rate that gets you there faster.</p>
-
+    <p class="lede">Every payment moves a little more of your home from the lender to you. Set your numbers, drag through the years, then let a licensed Amortigage expert find the rate that gets you there faster.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#apply">Start your application</a>
+      <a class="btn btn-ghost" href="#plan">Open the payoff planner</a>
+    </div>
     <form class="tray" id="tray" autocomplete="off" aria-label="Your mortgage">
       <div class="slide">
         <label for="price">Home price</label><output id="price-out" for="price">$650,000</output>
@@ -63,46 +66,48 @@
     </form>
   </div>
 
-  <div class="stage" aria-live="polite">
-    <div class="house-wrap">
-      <svg class="house" id="house" viewBox="0 0 400 380" role="img" aria-labelledby="own-line">
+  <div class="hero-visual">
+    <img class="hero-photo" src="assets/img/hero-tall.jpg" alt="A modern two-storey home with lit windows at dusk" width="1100" height="1375" fetchpriority="high">
+    <div class="stage" aria-live="polite">
+      <div class="stage-top">
+        <div class="own">
+          <span>You own</span>
+          <b id="own-pct">42%</b>
+        </div>
+        <p id="own-line"><strong id="year-lab">After year 10</strong> that's <strong id="own-amt">$276,000</strong> of a $650,000 home</p>
+      </div>
+      <div class="house-wrap">
+        <svg class="house" id="house" viewBox="0 0 490 390" role="img" aria-labelledby="own-line">
         <defs>
-          <clipPath id="house-clip"><path id="house-shape" d="M200 18c9 0 17 3 24 9l150 128c9 8 10 21 2 30-4 5-10 7-16 7h-10v148c0 22-18 40-40 40H90c-22 0-40-18-40-40V192H40c-12 0-22-10-22-22 0-6 3-12 8-16L176 27c7-6 15-9 24-9z"/></clipPath>
-          <linearGradient id="g-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--clay-hi)"/><stop offset="1" stop-color="var(--clay-lo)"/></linearGradient>
-          <linearGradient id="g-fill" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4a9ae6"/><stop offset="1" stop-color="#0a4f8c"/></linearGradient>
-          <radialGradient id="g-shine" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <clipPath id="house-clip"><path id="house-shape" d="M200 20 380 172H350V372H50V172H20Z"/></clipPath>
+          <linearGradient id="g-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1f74d1"/></linearGradient>
         </defs>
-        <ellipse cx="205" cy="364" rx="150" ry="12" fill="var(--shadow-floor)"/>
-        <use href="#house-shape" fill="url(#g-body)"/>
+        <rect x="282" y="58" width="32" height="90" fill="var(--h-body)" stroke="var(--h-line)" stroke-width="2"/>
+        <use href="#house-shape" fill="var(--h-body)"/>
         <g clip-path="url(#house-clip)">
-          <g id="fill-g">
-            <path id="wave" fill="url(#g-fill)"/>
-          </g>
-          <use href="#house-shape" fill="url(#g-shine)"/>
-          <path d="M18 170 200 18 382 170" fill="none" stroke="var(--clay-hi)" stroke-opacity=".8" stroke-width="10" stroke-linecap="round" transform="translate(0 6)"/>
+          <g id="fill-g"><path id="wave" fill="url(#g-fill)"/></g>
         </g>
-        <!-- pressed-in window and door -->
-        <rect x="92" y="214" width="62" height="58" rx="16" fill="var(--well)" opacity=".9"/>
-        <rect x="246" y="214" width="62" height="58" rx="16" fill="var(--well)" opacity=".9"/>
-        <path d="M172 372v-74c0-15 12-28 28-28s28 13 28 28v74z" fill="var(--well)" opacity=".9"/>
-        <circle cx="216" cy="324" r="4" fill="var(--butter)"/>
-        <!-- chimney -->
-        <rect x="282" y="46" width="34" height="66" rx="12" fill="url(#g-body)"/>
+        <use href="#house-shape" fill="none" stroke="var(--h-line)" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="92" y="216" width="64" height="58" rx="3" fill="var(--h-cut)"/>
+        <rect x="244" y="216" width="64" height="58" rx="3" fill="var(--h-cut)"/>
+        <path d="M124 216v58M92 245h64M276 216v58M244 245h64" stroke="var(--h-body)" stroke-width="3"/>
+        <rect x="176" y="292" width="48" height="80" rx="2" fill="var(--h-cut)"/>
+        <circle cx="214" cy="334" r="3.5" fill="#ffc94d"/>
+        <path d="M20 372h340" stroke="var(--h-line)" stroke-width="2"/>
+        <g class="scale">
+          <path d="M400 372V20" stroke="var(--h-line)" stroke-width="1.5"/>
+          <path d="M394 372h12M394 284.5h8M394 197h12M394 109.5h8M394 22h12" stroke="var(--h-line)" stroke-width="1.5"/>
+          <text x="414" y="380">0%</text><text x="414" y="205">50%</text><text x="414" y="30">100%</text>
+          <path id="scale-mark" d="M386 0l-12 -7v14z" fill="#ffc94d"/>
+        </g>
       </svg>
-      <div class="pct-badge"><b id="own-pct">36%</b><span>yours</span></div>
-    </div>
-
-    <div class="scrub">
-      <div class="scrub-head">
-        <p id="own-line"><strong id="year-lab">After year 10</strong> you own <strong id="own-amt">$236,000</strong> of a $650,000 home</p>
       </div>
       <input type="range" id="year" min="0" max="25" step="1" value="10" aria-label="Year of your mortgage">
-      <div class="scrub-ends"><span>Move-in day</span><span id="year-end">Year 25, mortgage-free</span></div>
-    </div>
-
-    <div class="readout">
-      <div><span id="pay-lab">Monthly payment</span><b id="pay">$2,818</b></div>
-      <a class="btn btn-blue" href="#apply">Get this rate checked<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="scrub-ends"><span>Move-in day</span><span id="year-end">Year 25</span></div>
+      <div class="readout">
+        <div><span id="pay-lab">Monthly payment</span><b id="pay">$2,818</b></div>
+        <a class="btn btn-primary btn-sm" href="#apply">Get this rate checked<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -121,7 +126,7 @@
           <h3>Buying a home</h3>
           <p>Get pre-approved with a rate held while you shop, so your offer has a firm budget behind it.</p>
           <ul class="ticks"><li>Pre-approval with a rate hold</li><li>Down payment and insurance rules explained</li><li>One expert from offer to keys</li></ul>
-          <a class="btn btn-blue" href="#apply" data-goal="buy">Get pre-approved</a>
+          <a class="btn btn-primary" href="#apply" data-goal="buy">Get pre-approved</a>
         </div>
       </article>
       <article class="path">
@@ -179,7 +184,7 @@
             <option value="mo">Monthly (variable, US style)</option>
           </select></label>
         <p class="warn" id="warn" hidden></p>
-        <button class="btn btn-soft btn-sm" type="button" id="reset">Reset all</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="reset">Reset all</button>
       </form>
 
       <div class="plan-out">
@@ -206,7 +211,7 @@
           <div class="fig"><svg id="chart" role="img" aria-label="Principal and interest paid each year"></svg></div>
           <details class="sched">
             <summary>Year-by-year schedule</summary>
-            <div class="sched-bar"><button class="btn btn-soft btn-sm" type="button" id="copy">Copy as CSV</button><span id="copied" role="status"></span></div>
+            <div class="sched-bar"><button class="btn btn-secondary btn-sm" type="button" id="copy">Copy as CSV</button><span id="copied" role="status"></span></div>
             <div class="scroll"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="rows"></tbody></table></div>
           </details>
         </div>
@@ -313,7 +318,7 @@
           <select id="a-prov"><option>Ontario</option><option>British Columbia</option><option>Alberta</option><option>Saskatchewan</option><option>Manitoba</option><option>Quebec</option><option>New Brunswick</option><option>Nova Scotia</option><option>Prince Edward Island</option><option>Newfoundland and Labrador</option></select></label>
       </div>
       <label class="check"><input id="a-calc" type="checkbox" checked><span>Send my calculator numbers with it</span></label>
-      <button class="btn btn-blue" type="submit">Send my details</button>
+      <button class="btn btn-primary" type="submit">Send my details</button>
       <p class="form-msg" id="form-msg" role="status"></p>
     </form>
   </div>

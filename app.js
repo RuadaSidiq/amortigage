@@ -124,9 +124,9 @@ function house() {
   const y = +$('year').value, ys = R.sim.years;
   const bal = y === 0 ? R.P : (ys[y - 1] ? ys[y - 1].bal : 0);
   const own = Math.max(0, Math.min(1, (R.price - bal) / R.price));
-  const top = 18, bottom = 380, lvl = bottom - own * (bottom - top);
-  const a = own > 0.995 ? 0 : 7;
-  $('wave').setAttribute('d', 'M0 ' + lvl + ' Q50 ' + (lvl - a) + ' 100 ' + lvl + ' T200 ' + lvl + ' T300 ' + lvl + ' T400 ' + lvl + ' V400 H0Z');
+  const top = 20, bottom = 372, lvl = bottom - own * (bottom - top);
+  $('wave').setAttribute('d', 'M0 ' + lvl + 'H450V400H0Z');
+  $('scale-mark').setAttribute('transform', 'translate(0 ' + lvl + ')');
   $('own-pct').textContent = Math.round(own * 100) + '%';
   $('own-amt').textContent = money(Math.round((R.price - bal) / 1000) * 1000);
   $('year-lab').textContent = y === 0 ? 'On move-in day' : bal <= 0.5 ? 'By year ' + y : 'After year ' + y;

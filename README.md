@@ -31,10 +31,10 @@ Then open http://localhost:8000.
 
 ## Design
 
-Claymorphism: soft, raised clay surfaces in a periwinkle blue, with pressed-in wells for inputs. Headings use Lexend and body text uses Nunito Sans (Google Fonts).
+Modern and flat: white and light-grey sections with hairline borders, a deep navy hero and footer, small 6–8px corners, and Geist for all text (Google Fonts).
 
-- **Equity house (hero):** a clay house that fills with brand blue as you own more of your home. Drag the year slider to scrub through the mortgage. Price, down payment, rate and amortization sliders sit beside it.
-- **Payoff planner:** payment frequency, extra payments and compounding. One bead per year of the amortization; years you no longer pay turn yellow. Includes a principal vs interest chart and a year-by-year schedule you can copy as CSV.
+- **Hero:** navy panel with the headline and sliders for price, down payment, rate and amortization; on the right, a dusk house photo with a white panel showing the equity drawing. The house fills with blue as you drag through the years.
+- **Payoff planner:** payment frequency, extra payments and compounding. One square per year of the amortization; years you no longer pay turn yellow. Includes a principal vs interest chart and a year-by-year schedule you can copy as CSV.
 - Both tools share one set of numbers, remembered in the browser.
 
 Photos are from [Unsplash](https://unsplash.com/license) and stored in `assets/img/`.
