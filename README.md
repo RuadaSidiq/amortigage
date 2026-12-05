@@ -1,41 +1,73 @@
 # Amortigage
 
-Marketing site and mortgage calculator for Amortigage. Plain HTML, CSS and JavaScript with no build step.
+Website and online mortgage application for Amortigage. Plain HTML, CSS and JavaScript, built into static pages by a small Node script (no dependencies) and hosted on GitHub Pages.
 
-## Run locally
+## Pages
+
+| URL | What it is |
+| --- | --- |
+| `/` | Home: hero, equity house calculator, mortgage types, how it works, FAQ |
+| `/calculator/` | Full calculator: equity house, payoff planner, chart and year-by-year schedule |
+| `/mortgages/` | Overview of mortgage types and key terms |
+| `/mortgages/buying/` | Buying, with a down payment and default insurance calculator |
+| `/mortgages/refinancing/` | Refinancing, with an "equity you can access" calculator |
+| `/mortgages/renewal/` | Renewal, with a "when to start shopping" date tool |
+| `/mortgages/home-equity/` | HELOC, with a borrowing limit and interest-only payment tool |
+| `/how-it-works/` | Process timeline, documents checklist, broker vs bank |
+| `/faq/` | All questions, grouped by topic |
+| `/contact/` | Contact form and contact details |
+| `/apply/` | The application (see below) |
+| `/privacy/` | Privacy policy |
+| `404.html` | Not-found page |
+
+## The application (`/apply/`)
+
+A six-step flow: goal, property, income, debts and credit, contact details, review and send.
+
+- Questions change with the answers (buying vs refinancing, co-applicant, employment type).
+- Each step is checked before moving on, with a summary of what to fix.
+- Answers save on the device as you go (kept 30 days), with a "Welcome back" banner and Start over.
+- Each step has its own URL (`/apply/#income`), so the browser Back button works.
+- Product pages link with the goal preselected (`/apply/?goal=refi`), and calculator numbers prefill the price and down payment.
+- A live estimate of the mortgage amount and payment shows beside the form.
+- On send it posts JSON to `applyEndpoint` and shows a confirmation with a reference number.
+
+## Editing
+
+Edit files in `src/`, never the generated `.html` files in the root, then rebuild:
 
 ```bash
-python3 -m http.server 8000
+node build.mjs
 ```
 
-Then open http://localhost:8000.
+- `src/pages/` holds the pages. The first line of each is a JSON comment with its title, description, nav item and scripts.
+- `src/partials/` holds the shared header, footer, calculator and call-to-action sections.
+- `src/site.json` holds business details. Empty values are left off the site.
+- `assets/css/styles.css` holds all styles. `assets/js/` holds the scripts: `mortgage.js` (shared math), `calculator.js`, `tools.js`, `apply.js`, `contact.js`, `site.js` and `config.js`.
 
-## Files
+Commit the rebuilt files; GitHub Pages serves the repository root. To preview locally, serve the parent folder so the `/amortigage/` path matches the live site:
 
-- `index.html`: page content (equity house hero, mortgage types, payoff planner, how it works, bank comparison, FAQ, apply form, footer)
-- `styles.css`: layout and theme (light and dark, brand blue `#095392`, grey `#8a8e93`)
-- `app.js`: amortization math, chart, schedule, tabs and form validation
-- `assets/`: logo and house mark
+```bash
+cd .. && python3 -m http.server 8000
+```
 
-## Calculator
-
-- Canadian fixed-rate mortgages compound semi-annually; the monthly option is for variable or US-style loans.
-- Payment frequencies: monthly, bi-weekly, weekly and the accelerated versions (monthly payment ÷ 2 or ÷ 4).
-- Default insurance (2.8% to 4%) is added when the down payment is under 20% and the price is under $1.5M. It also warns when the down payment is below the minimum.
+Then open http://localhost:8000/amortigage/.
 
 ## Before launch
 
-- Connect the apply form (`#apply-form` in `app.js`) to a backend or form service. It only validates right now.
-- Add your brokerage licence numbers, phone and email to the footer.
-- Add real client reviews, if you want them, from a source you can link to.
+1. **Connect the forms.** Set `applyEndpoint` and `contactEndpoint` in `assets/js/config.js` to your backend or a form service such as Formspree. Until then the forms run in test mode and say that nothing was sent. Applications contain personal financial information, so the receiving service must be secure and suitable for it.
+2. **Add business details** in `src/site.json` (brokerage name, licence number, phone, email, address, hours), then run `node build.mjs`. They appear in the footer, the contact page and the application footer.
+3. **Have the privacy policy reviewed** by your lawyer or compliance officer. The current text is a plain-language draft.
+4. **Confirm the claims** match how you work: reply within one business day, single credit check, no cost to the client, rate holds of 90 to 120 days.
+5. **Custom domain:** if you move off `ruadasidiq.github.io/amortigage`, update `url` and `base` in `src/site.json` and rebuild.
+
+## Calculator notes
+
+- Canadian fixed-rate mortgages compound semi-annually; the monthly option is for variable or US-style loans.
+- Payment frequencies: monthly, bi-weekly, weekly and the accelerated versions (monthly payment ÷ 2 or ÷ 4).
+- Minimum down payment: 5% up to $500k, 10% of the part from $500k to $1.5M, 20% at $1.5M and up. Default insurance (2.8% to 4%) is added under 20% down.
+- Refinance up to 80% of value; HELOC up to 65% of value, and mortgage plus HELOC up to 80%.
 
 ## Design
 
-Clean and modern with a light touch of claymorphism: soft two-sided shadows and a faint inner highlight on cards, buttons and inputs, 12–24px corners, and Geist for all text (Google Fonts).
-
-- **Hero:** white background, headline and buttons on the left, the house photo on the right with rounded corners, set in the white space.
-- **Equity section:** sliders for price, down payment, rate and amortization beside a drawing of the house that fills with blue as you drag through the years.
-- **Payoff planner:** payment frequency, extra payments and compounding. One square per year of the amortization; years you no longer pay turn yellow. Includes a principal vs interest chart and a year-by-year schedule you can copy as CSV.
-- Both tools share one set of numbers, remembered in the browser.
-
-Photos are from [Unsplash](https://unsplash.com/license) and stored in `assets/img/`.
+Clean and modern with light claymorphism: soft two-sided shadows and a faint inner highlight on cards, buttons and inputs, 12–24px corners, and Geist for all text (Google Fonts). Photos are from [Unsplash](https://unsplash.com/license) and stored in `assets/img/`.

@@ -1,0 +1,46 @@
+<!--{"title":"Contact | Amortigage","description":"Questions about a mortgage, a renewal or your application? Send Amortigage a message and a licensed expert will reply within one business day.","nav":"contact","scripts":["config.js","contact.js"]}-->
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to a mortgage expert</h1>
+    <p class="lede">Send us a question and a licensed expert will reply within one business day. Ready to go? <a href="../apply/">Start your application</a> instead.</p>
+  </div>
+</section>
+
+<section class="band band-first">
+  <div class="wrap contact">
+    <form class="form" id="contact-form" novalidate>
+      <div class="pair">
+        <label class="field"><span>First name</span><input name="first" type="text" autocomplete="given-name" required></label>
+        <label class="field"><span>Last name</span><input name="last" type="text" autocomplete="family-name" required></label>
+      </div>
+      <div class="pair">
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="field"><span>What's it about?</span>
+        <select name="topic"><option>Buying a home</option><option>Refinancing</option><option>Renewing</option><option>Home equity line</option><option>My application</option><option>Something else</option></select></label>
+      <label class="field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input name="consent" type="checkbox" required><span>Amortigage may contact me about my question. See our <a href="../privacy/">privacy policy</a>.</span></label>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="form-msg" id="contact-msg" role="status"></p>
+    </form>
+    <aside class="contact-side">
+      <div class="side-card">
+        <h2>Other ways to reach us</h2>
+        <ul class="contact-list">
+          {{#site.phone}}<li><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Call</small><a href="tel:{{site.phoneHref}}">{{site.phone}}</a></span></li>{{/site.phone}}
+          {{#site.email}}<li><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>Email</small><a href="mailto:{{site.email}}">{{site.email}}</a></span></li>{{/site.email}}
+          {{#site.hours}}<li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><small>Hours</small>{{site.hours}}</span></li>{{/site.hours}}
+          {{#site.address}}<li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><small>Office</small>{{site.address}}</span></li>{{/site.address}}
+          <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span><small>Apply online</small><a href="../apply/">Start your application</a></span></li>
+        </ul>
+      </div>
+      <div class="side-card side-quiet">
+        <h2>Common questions</h2>
+        <p><a href="../faq/">Read the answers</a> on amortization, down payments, renewals and more.</p>
+      </div>
+    </aside>
+  </div>
+</section>

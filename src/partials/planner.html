@@ -1,0 +1,54 @@
+<div class="planner">
+      <form class="plan-controls" id="plan-form" autocomplete="off">
+        <fieldset class="seg seg-col">
+          <legend>How often you pay</legend>
+          <label><input type="radio" name="freq" value="monthly" checked><span>Monthly</span></label>
+          <label><input type="radio" name="freq" value="biweekly"><span>Bi-weekly</span></label>
+          <label><input type="radio" name="freq" value="accbiweekly"><span>Accelerated bi-weekly</span></label>
+          <label><input type="radio" name="freq" value="weekly"><span>Weekly</span></label>
+          <label><input type="radio" name="freq" value="accweekly"><span>Accelerated weekly</span></label>
+        </fieldset>
+        <div class="slide">
+          <label for="extra">Extra on each payment</label><output id="extra-out" for="extra">$0</output>
+          <input type="range" id="extra" min="0" max="1500" step="25" value="0">
+        </div>
+        <label class="field" for="comp"><span>Interest compounding</span>
+          <select id="comp">
+            <option value="ca" selected>Semi-annual (Canadian fixed)</option>
+            <option value="mo">Monthly (variable, US style)</option>
+          </select></label>
+        <p class="warn" id="warn" hidden></p>
+        <button class="btn btn-secondary btn-sm" type="button" id="reset">Reset all</button>
+      </form>
+
+      <div class="plan-out">
+        <dl class="stats">
+          <div class="stat-main"><dt id="pay2-lab">Monthly payment</dt><dd id="pay2">$2,818</dd></div>
+          <div><dt>Mortgage-free</dt><dd id="free">Dec 2051</dd></div>
+          <div><dt>Total interest</dt><dd id="int">$325,300</dd></div>
+          <div><dt>Mortgage amount</dt><dd id="amt">$520,000</dd></div>
+          <div id="ins-row" hidden><dt>Default insurance</dt><dd id="ins">$0</dd></div>
+        </dl>
+
+        <div class="beads-card">
+          <p class="beads-title" id="beads-title">Your 25 years of payments</p>
+          <div class="beads" id="beads" aria-hidden="true"></div>
+          <p class="beads-key"><i class="b-pay"></i>Year with payments <i class="b-saved"></i>Year you get back</p>
+          <p class="save" id="save" hidden></p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 id="finding">Where each year's payments go</h3>
+            <p class="key"><i class="k-p"></i>Principal <i class="k-i"></i>Interest</p>
+          </div>
+          <div class="fig"><svg id="chart" role="img" aria-label="Principal and interest paid each year"></svg></div>
+          <details class="sched">
+            <summary>Year-by-year schedule</summary>
+            <div class="sched-bar"><button class="btn btn-secondary btn-sm" type="button" id="copy">Copy as CSV</button><span id="copied" role="status"></span></div>
+            <div class="scroll"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Estimates only. Rates are examples, not offers. Default insurance follows Canadian rules for down payments under 20%; equity shown ignores changes in home value.</p>

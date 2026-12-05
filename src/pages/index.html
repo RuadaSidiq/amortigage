@@ -1,0 +1,117 @@
+<!--{"title":"Amortigage | Mortgages, with the math shown","description":"Watch your home become yours. Amortigage shows how every payment builds equity, then a licensed mortgage expert compares lenders and negotiates your rate.","scripts":["mortgage.js","calculator.js"]}-->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Watch your home become yours</h1>
+    <p class="lede">Every payment moves a little more of your home from the lender to you. See exactly how it happens, then let a licensed Amortigage expert find the rate that gets you there faster.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="apply/">Start your application</a>
+      <a class="btn btn-secondary" href="#equity">See your numbers</a>
+    </div>
+    <ul class="hero-points">
+      <li>One application, many lenders</li>
+      <li>Licensed experts, no obligation</li>
+    </ul>
+  </div>
+  <figure class="hero-img">
+    <img src="assets/img/hero-tall.jpg" alt="A modern two-storey home with lit windows at dusk" width="1100" height="1375" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="band" id="equity">
+  <div class="wrap">
+    <div class="head">
+      <h2>See how fast it becomes yours</h2>
+      <p>Set your price, down payment and rate, then drag through the years to watch your share of the home grow.</p>
+    </div>
+{{> equity}}
+    <p class="more"><a class="link" href="calculator/#plan">Plan extra payments and see the full schedule<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="band" id="paths">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wherever you are with your home</h2>
+      <p>Pick the situation that fits. Your expert matches the lender strategy to it.</p>
+    </div>
+    <div class="paths">
+      <article class="path path-lg">
+        <img src="assets/img/hero.jpg" alt="A white family home with a wraparound porch" width="1100" height="880" loading="lazy">
+        <div class="path-body">
+          <h3><a href="mortgages/buying/">Buying a home</a></h3>
+          <p>Get pre-approved with a rate held while you shop, so your offer has a firm budget behind it.</p>
+          <ul class="ticks"><li>Pre-approval with a rate hold</li><li>Down payment and insurance rules explained</li><li>One expert from offer to keys</li></ul>
+          <div class="path-actions">
+            <a class="btn btn-primary" href="apply/?goal=buy">Get pre-approved</a>
+            <a class="link" href="mortgages/buying/">How buying works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="path">
+        <img src="assets/img/refinance.jpg" alt="" width="900" height="675" loading="lazy">
+        <div class="path-body">
+          <h3><a href="mortgages/refinancing/">Refinancing</a></h3>
+          <p>Lower your rate, consolidate debt or use equity, with the break penalty and savings side by side.</p>
+          <a class="link" href="mortgages/refinancing/">Check if it's worth it<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="path">
+        <img src="assets/img/renew.jpg" alt="" width="900" height="675" loading="lazy">
+        <div class="path-body">
+          <h3><a href="mortgages/renewal/">Renewing</a></h3>
+          <p>Renewal is your chance to switch lenders without a penalty. Start up to 120 days before your date.</p>
+          <a class="link" href="mortgages/renewal/">Review my renewal<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="path">
+        <img src="assets/img/heloc.jpg" alt="" width="900" height="675" loading="lazy">
+        <div class="path-body">
+          <h3><a href="mortgages/home-equity/">Home equity line</a></h3>
+          <p>Borrow against the equity you've built, only when you need it, paying interest on what you use.</p>
+          <a class="link" href="mortgages/home-equity/">Explore a HELOC<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap how">
+    <div class="how-copy">
+      <h2>One application, start to keys</h2>
+      <p class="head-p">A licensed expert does the lender shopping and the paperwork, so you always know the next step.</p>
+{{> steps}}
+      <p class="more"><a class="link" href="how-it-works/">See the whole process<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <figure class="how-photo"><img src="assets/img/team.jpg" alt="Two colleagues celebrating at a desk with a laptop" width="1000" height="667" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Why not just go to your bank?</h2>
+      <p>A bank can only sell you its own mortgage. A broker works for you across many lenders.</p>
+    </div>
+{{> versus}}
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head">
+      <h2>Questions people ask first</h2>
+      <p>Anything about your own situation, ask your expert.</p>
+      <p class="more"><a class="link" href="faq/">See all questions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <div class="qa">
+      <details open><summary>What is amortization?</summary><p>It's the total time it would take to pay off your mortgage completely, usually 25 or 30 years. Each payment covers that period's interest first and the rest pays down the loan. Early on most of a payment is interest, which is why the house above fills slowly at first and faster later.</p></details>
+      <details><summary>What does a mortgage broker do?</summary><p>A broker is licensed to arrange mortgages with many lenders: banks, credit unions and alternative lenders. You apply once, and the broker compares and negotiates for you.</p></details>
+      <details><summary>Will applying hurt my credit score?</summary><p>No credit check happens when you apply online. Your expert asks your permission first, then uses a single credit check to shop your file, rather than you applying separately at several lenders.</p></details>
+      <details><summary>How long does pre-approval take?</summary><p>Usually one to three business days once your expert has your documents. Most pre-approvals hold the rate for 90 to 120 days while you shop.</p></details>
+    </div>
+  </div>
+</section>
+
+{{> cta}}
+{{> mbar}}

@@ -1,0 +1,51 @@
+<!--{"title":"Home equity line of credit (HELOC) | Amortigage","description":"Borrow against the equity in your home when you need it and pay interest only on what you use. See how much you could borrow with a HELOC.","nav":"mortgages","scripts":["mortgage.js","tools.js"]}-->
+<section class="hero page-hero">
+  <div class="hero-copy">
+    <p class="crumbs"><a href="../">Mortgages</a><span aria-hidden="true">/</span>Home equity line</p>
+    <h1>Borrow from your home only when you need to</h1>
+    <p class="lede">A home equity line of credit lets you draw on the equity you've built, repay and draw again. You pay interest only on the amount you use.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../../apply/?goal=heloc">Explore a HELOC</a>
+      <a class="btn btn-secondary" href="#borrow">See how much you could borrow</a>
+    </div>
+    <ul class="hero-points"><li>Interest only on what you use</li><li>Draw, repay, draw again</li></ul>
+  </div>
+  <figure class="hero-img hero-img-wide"><img src="../../assets/img/heloc.jpg" alt="A modern townhouse lit up at dusk" width="900" height="675" fetchpriority="high"></figure>
+</section>
+
+<section class="band" id="borrow">
+  <div class="wrap tool" data-tool="heloc">
+    <div class="tool-copy">
+      <h2>How much could you borrow?</h2>
+      <p class="head-p">A line of credit can be up to 65% of your home's value, and your mortgage and line together up to 80%.</p>
+      <p class="fine">HELOC rates are variable and usually set at the lender's prime rate plus a margin. Payments shown are interest only.</p>
+    </div>
+    <form class="tool-card" autocomplete="off" onsubmit="return false">
+      <label class="field"><span>Home value today</span><span class="money"><input type="text" inputmode="numeric" name="value" value="800,000"></span></label>
+      <label class="field"><span>Mortgage balance</span><span class="money"><input type="text" inputmode="numeric" name="balance" value="350,000"></span></label>
+      <div class="pair">
+        <label class="field"><span>Amount you'd use</span><span class="money"><input type="text" inputmode="numeric" name="use" value="50,000"></span></label>
+        <label class="field"><span>Line rate</span><span class="pct"><input type="text" inputmode="decimal" name="rate" value="5.45"></span></label>
+      </div>
+      <dl class="tool-out">
+        <div class="tool-main"><dt>Line of credit up to</dt><dd data-out="limit">$0</dd></div>
+        <div><dt>Interest-only payment</dt><dd data-out="pay">$0</dd></div>
+      </dl>
+      <p class="tool-note" data-out="note" role="status"></p>
+      <a class="btn btn-primary" href="../../apply/?goal=heloc">Apply for a HELOC</a>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap faq">
+    <div class="head"><h2>HELOC questions</h2></div>
+    <div class="qa">
+      <details open><summary>HELOC or refinance?</summary><p>A HELOC suits costs that come in stages or that you may not need at all. A refinance usually has a lower, fixed rate and suits one large amount you'll pay back over years.</p></details>
+      <details><summary>Do I have to make payments?</summary><p>Usually only the interest each month, but paying down the balance is what frees it up to borrow again and keeps your costs down.</p></details>
+      <details><summary>Can I get one with my current mortgage?</summary><p>Often, yes, either from your current lender or by moving your mortgage and line together. Your expert compares both.</p></details>
+    </div>
+  </div>
+</section>
+
+{{> cta}}

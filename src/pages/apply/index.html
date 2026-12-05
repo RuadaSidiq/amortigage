@@ -1,0 +1,244 @@
+<!--{"title":"Apply | Amortigage","description":"Apply for a mortgage, refinance, renewal or home equity line online in about ten minutes. Your answers save as you go.","layout":"app","scripts":["config.js","mortgage.js","apply.js"]}-->
+<div class="app">
+  <aside class="app-side" aria-label="Application progress">
+    <p class="app-kicker">Your application</p>
+    <ol class="app-steps" id="app-steps">
+      <li data-for="goal"><span class="dot"></span>Your goal</li>
+      <li data-for="property"><span class="dot"></span>The property</li>
+      <li data-for="income"><span class="dot"></span>Income</li>
+      <li data-for="finances"><span class="dot"></span>Debts and credit</li>
+      <li data-for="you"><span class="dot"></span>About you</li>
+      <li data-for="review"><span class="dot"></span>Review and send</li>
+    </ol>
+    <div class="app-est" id="app-est" hidden>
+      <p class="app-kicker">Your estimate</p>
+      <dl>
+        <div><dt id="est-lab">Mortgage amount</dt><dd id="est-amt">-</dd></div>
+        <div><dt>Monthly payment</dt><dd id="est-pay">-</dd></div>
+      </dl>
+      <p class="fine" id="est-note">At 4.29% over 25 years, before your expert finds your rate.</p>
+    </div>
+    <ul class="app-trust">
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>No credit check without your permission</li>
+      <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Saves on this device as you go</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>No cost and no obligation</li>
+    </ul>
+  </aside>
+
+  <div class="app-main">
+    <div class="app-progress" aria-hidden="true"><span id="app-bar"></span></div>
+    <p class="app-count" id="app-count">Step 1 of 6</p>
+
+    <div class="resume" id="resume" hidden role="status">
+      <p><b>Welcome back.</b> We kept your answers on this device.</p>
+      <button class="btn btn-secondary btn-sm" type="button" id="start-over">Start over</button>
+    </div>
+
+    <form id="app-form" novalidate autocomplete="on">
+      <div class="err-summary" id="err-summary" tabindex="-1" hidden></div>
+
+      <!-- 1 GOAL -->
+      <section class="step" data-step="goal" aria-labelledby="h-goal">
+        <h1 id="h-goal" tabindex="-1">What can we help you with?</h1>
+        <p class="step-lede">Pick one. You can talk through anything else with your expert.</p>
+        <fieldset class="choices" data-req="goal" data-msg="Choose what we can help you with.">
+          <legend class="sr">Your goal</legend>
+          <label class="choice"><input type="radio" name="goal" value="buy"><span class="choice-box"><svg aria-hidden="true"><use href="#i-key"/></svg><b>Buy a home</b><small>Get pre-approved or finance a purchase</small></span></label>
+          <label class="choice"><input type="radio" name="goal" value="refi"><span class="choice-box"><svg aria-hidden="true"><use href="#i-refresh"/></svg><b>Refinance</b><small>Lower your rate or use your equity</small></span></label>
+          <label class="choice"><input type="radio" name="goal" value="renew"><span class="choice-box"><svg aria-hidden="true"><use href="#i-calendar"/></svg><b>Renew</b><small>Your term is ending soon</small></span></label>
+          <label class="choice"><input type="radio" name="goal" value="heloc"><span class="choice-box"><svg aria-hidden="true"><use href="#i-layers"/></svg><b>Home equity line</b><small>Borrow as you need it</small></span></label>
+        </fieldset>
+      </section>
+
+      <!-- 2 PROPERTY -->
+      <section class="step" data-step="property" aria-labelledby="h-property" hidden>
+        <h1 id="h-property" tabindex="-1"><span data-when="goal:buy">About the home you're buying</span><span data-when="goal:refi,renew,heloc">About your home and mortgage</span></h1>
+        <p class="step-lede">Your best estimates are fine. Your expert confirms the details later.</p>
+
+        <div data-when="goal:buy" class="grp">
+          <fieldset class="seg seg-wrap" data-req="stage" data-msg="Tell us where you are in buying.">
+            <legend>Where are you in buying?</legend>
+            <label><input type="radio" name="stage" value="exploring"><span>Just starting</span></label>
+            <label><input type="radio" name="stage" value="preapproval"><span>Want pre-approval</span></label>
+            <label><input type="radio" name="stage" value="offer"><span>Making an offer</span></label>
+            <label><input type="radio" name="stage" value="accepted"><span>Offer accepted</span></label>
+          </fieldset>
+          <fieldset class="seg" data-req="first_time" data-msg="Tell us whether this is your first home.">
+            <legend>Is this your first home?</legend>
+            <label><input type="radio" name="first_time" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="first_time" value="no"><span>No</span></label>
+          </fieldset>
+          <div class="pair">
+            <label class="field"><span><span data-when="stage:offer,accepted">Purchase price</span><span data-when="stage:exploring,preapproval,">Price you're aiming for</span></span><span class="money"><input type="text" inputmode="numeric" name="price" data-msg="Enter the price." data-req data-money></span></label>
+            <label class="field"><span>Down payment</span><span class="money"><input type="text" inputmode="numeric" name="down" data-msg="Enter your down payment." data-req data-money aria-describedby="down-hint"></span></label>
+          </div>
+          <p class="hint" id="down-hint"></p>
+          <label class="field" data-when="stage:offer,accepted"><span>Closing date</span><input type="date" name="closing" data-msg="Enter your closing date." data-req></label>
+        </div>
+
+        <div data-when="goal:refi,renew,heloc" class="grp">
+          <div class="pair">
+            <label class="field"><span>Home value today</span><span class="money"><input type="text" inputmode="numeric" name="value" data-msg="Enter your home&#39;s value." data-req data-money></span></label>
+            <label class="field"><span>Mortgage balance</span><span class="money"><input type="text" inputmode="numeric" name="balance" data-msg="Enter your mortgage balance." data-req data-money></span></label>
+          </div>
+          <div class="pair">
+            <label class="field"><span>Current lender</span><input type="text" name="lender" data-msg="Enter your current lender." autocomplete="off" data-req></label>
+            <label class="field"><span>Current rate <em>optional</em></span><span class="pct"><input type="text" inputmode="decimal" name="cur_rate"></span></label>
+          </div>
+          <label class="field" data-when="goal:renew,refi"><span>Renewal date <em data-when="goal:refi">optional</em></span><input type="date" name="maturity" data-msg="Enter your renewal date." data-req-when="goal:renew"></label>
+          <fieldset class="seg seg-wrap" data-when="goal:refi" data-req="purpose" data-msg="Choose your main reason for refinancing.">
+            <legend>Main reason for refinancing</legend>
+            <label><input type="radio" name="purpose" value="rate"><span>Lower my rate</span></label>
+            <label><input type="radio" name="purpose" value="debt"><span>Consolidate debt</span></label>
+            <label><input type="radio" name="purpose" value="reno"><span>Renovate</span></label>
+            <label><input type="radio" name="purpose" value="equity"><span>Take out equity</span></label>
+          </fieldset>
+          <label class="field" data-when="goal:refi,heloc"><span><span data-when="goal:refi">Extra amount you'd like to borrow <em>optional</em></span><span data-when="goal:heloc">Line of credit you'd like</span></span><span class="money"><input type="text" inputmode="numeric" name="extra_amt" data-msg="Enter the line of credit you&#39;d like." data-money data-req-when="goal:heloc"></span></label>
+        </div>
+
+        <div class="pair">
+          <label class="field"><span>Province</span>
+            <select name="province" data-msg="Choose the province." data-req autocomplete="address-level1">
+              <option value="">Choose</option><option>Alberta</option><option>British Columbia</option><option>Manitoba</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Northwest Territories</option><option>Nunavut</option><option>Yukon</option>
+            </select></label>
+          <label class="field"><span>City</span><input type="text" name="city" data-msg="Enter the city." autocomplete="address-level2" data-req></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span>Type of home</span>
+            <select name="prop_type" data-msg="Choose the type of home." data-req>
+              <option value="">Choose</option><option>Detached house</option><option>Semi-detached or townhouse</option><option>Condo</option><option>Two to four units</option><option>Other</option>
+            </select></label>
+          <label class="field"><span>How it's used</span>
+            <select name="use" data-msg="Choose how the home is used." data-req>
+              <option value="">Choose</option><option>I live in it</option><option>I live in it and rent part</option><option>Rental property</option><option>Second home or cottage</option>
+            </select></label>
+        </div>
+      </section>
+
+      <!-- 3 INCOME -->
+      <section class="step" data-step="income" aria-labelledby="h-income" hidden>
+        <h1 id="h-income" tabindex="-1">Your income</h1>
+        <p class="step-lede">Lenders look at income before tax. Include everyone who'll be on the mortgage.</p>
+        <label class="field"><span>Employment</span>
+          <select name="employment" data-msg="Choose your employment." data-req>
+            <option value="">Choose</option><option value="salaried">Salaried</option><option value="hourly">Hourly</option><option value="self">Self-employed</option><option value="contract">Contract</option><option value="retired">Retired</option><option value="other">Other</option>
+          </select></label>
+        <div class="pair" data-when="employment:salaried,hourly,self,contract">
+          <label class="field"><span><span data-when="employment:self">Business name</span><span data-when="employment:salaried,hourly,contract">Employer</span></span><input type="text" name="employer" data-msg="Enter your employer or business name." autocomplete="organization" data-req></label>
+          <label class="field"><span>How long there</span>
+            <select name="tenure" data-msg="Choose how long you&#39;ve been there." data-req><option value="">Choose</option><option>Less than 1 year</option><option>1 to 2 years</option><option>2 to 5 years</option><option>More than 5 years</option></select></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span>Your yearly income before tax</span><span class="money"><input type="text" inputmode="numeric" name="income" data-msg="Enter your yearly income." data-req data-money></span></label>
+          <label class="field"><span>Other yearly income <em>optional</em></span><span class="money"><input type="text" inputmode="numeric" name="other_income" data-money></span></label>
+        </div>
+        <fieldset class="seg" data-req="co" data-msg="Tell us whether anyone is applying with you.">
+          <legend>Is anyone applying with you?</legend>
+          <label><input type="radio" name="co" value="no"><span>Just me</span></label>
+          <label><input type="radio" name="co" value="yes"><span>Yes, a co-applicant</span></label>
+        </fieldset>
+        <div class="sub-card" data-when="co:yes">
+          <p class="sub-title">Co-applicant</p>
+          <div class="pair">
+            <label class="field"><span>First name</span><input type="text" name="co_first" data-msg="Enter their first name." data-req></label>
+            <label class="field"><span>Last name</span><input type="text" name="co_last" data-msg="Enter their last name." data-req></label>
+          </div>
+          <div class="pair">
+            <label class="field"><span>Employment</span>
+              <select name="co_employment" data-msg="Choose their employment." data-req><option value="">Choose</option><option>Salaried</option><option>Hourly</option><option>Self-employed</option><option>Contract</option><option>Retired</option><option>Other</option></select></label>
+            <label class="field"><span>Yearly income before tax</span><span class="money"><input type="text" inputmode="numeric" name="co_income" data-msg="Enter their yearly income." data-req data-money></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 FINANCES -->
+      <section class="step" data-step="finances" aria-labelledby="h-finances" hidden>
+        <h1 id="h-finances" tabindex="-1">Debts and credit</h1>
+        <p class="step-lede">Monthly payments only, for everyone on the application. Leave a box empty if it doesn't apply.</p>
+        <div class="pair">
+          <label class="field"><span>Car loans or leases</span><span class="money per-mo"><input type="text" inputmode="numeric" name="debt_car" data-money></span></label>
+          <label class="field"><span>Credit cards and lines</span><span class="money per-mo"><input type="text" inputmode="numeric" name="debt_cards" data-money></span></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span>Student and other loans</span><span class="money per-mo"><input type="text" inputmode="numeric" name="debt_other" data-money></span></label>
+          <label class="field"><span>Support payments</span><span class="money per-mo"><input type="text" inputmode="numeric" name="debt_support" data-money></span></label>
+        </div>
+        <fieldset class="choices choices-list" data-req="credit" data-msg="Choose how you&#39;d describe your credit.">
+          <legend>How would you describe your credit?</legend>
+          <label class="choice"><input type="radio" name="credit" value="excellent"><span class="choice-box"><b>Excellent</b><small>760 or higher</small></span></label>
+          <label class="choice"><input type="radio" name="credit" value="good"><span class="choice-box"><b>Good</b><small>680 to 759</small></span></label>
+          <label class="choice"><input type="radio" name="credit" value="fair"><span class="choice-box"><b>Fair</b><small>600 to 679</small></span></label>
+          <label class="choice"><input type="radio" name="credit" value="rebuilding"><span class="choice-box"><b>Rebuilding</b><small>Below 600</small></span></label>
+          <label class="choice"><input type="radio" name="credit" value="unsure"><span class="choice-box"><b>Not sure</b><small>That's fine</small></span></label>
+        </fieldset>
+        <fieldset class="checks" data-when="goal:buy" data-req="down_source" data-msg="Choose where your down payment is coming from.">
+          <legend>Where is your down payment coming from?</legend>
+          <label class="check"><input type="checkbox" name="down_source" value="Savings"><span>Savings</span></label>
+          <label class="check"><input type="checkbox" name="down_source" value="FHSA or RRSP"><span>FHSA or RRSP</span></label>
+          <label class="check"><input type="checkbox" name="down_source" value="Gift from family"><span>Gift from family</span></label>
+          <label class="check"><input type="checkbox" name="down_source" value="Sale of a property"><span>Sale of a property</span></label>
+          <label class="check"><input type="checkbox" name="down_source" value="Investments"><span>Investments</span></label>
+        </fieldset>
+      </section>
+
+      <!-- 5 YOU -->
+      <section class="step" data-step="you" aria-labelledby="h-you" hidden>
+        <h1 id="h-you" tabindex="-1">How do we reach you?</h1>
+        <p class="step-lede">Your expert will contact you within one business day.</p>
+        <div class="pair">
+          <label class="field"><span>First name</span><input type="text" name="first" data-msg="Enter your first name." autocomplete="given-name" data-req></label>
+          <label class="field"><span>Last name</span><input type="text" name="last" data-msg="Enter your last name." autocomplete="family-name" data-req></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span>Email</span><input type="email" name="email" data-msg="Enter your email." autocomplete="email" data-req></label>
+          <label class="field"><span>Mobile phone</span><input type="tel" name="phone" data-msg="Enter your mobile phone number." autocomplete="tel" data-req placeholder="(555) 555-0123"></label>
+        </div>
+        <fieldset class="seg" data-req="contact_by" data-msg="Choose how we should reach you.">
+          <legend>Best way to reach you</legend>
+          <label><input type="radio" name="contact_by" value="phone"><span>Phone call</span></label>
+          <label><input type="radio" name="contact_by" value="text"><span>Text</span></label>
+          <label><input type="radio" name="contact_by" value="email"><span>Email</span></label>
+        </fieldset>
+        <label class="field"><span>Best time <em>optional</em></span>
+          <select name="best_time"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+        <label class="field"><span>Anything else we should know? <em>optional</em></span><textarea name="notes" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label>
+        <div class="consents">
+          <label class="check"><input type="checkbox" name="consent_contact" data-msg="Tick this box so your expert can contact you." value="yes" data-req><span>Amortigage may contact me by phone, text or email about this application.</span></label>
+          <label class="check"><input type="checkbox" name="consent_privacy" data-msg="Tick this box to agree to the privacy policy." value="yes" data-req><span>I've read the <a href="../privacy/" target="_blank" rel="noopener">privacy policy</a> and agree my information can be shared with lenders and insurers to arrange my mortgage.</span></label>
+        </div>
+      </section>
+
+      <!-- 6 REVIEW -->
+      <section class="step" data-step="review" aria-labelledby="h-review" hidden>
+        <h1 id="h-review" tabindex="-1">Check your answers</h1>
+        <p class="step-lede">Make sure everything's right, then send. Nothing is shared with a lender and your credit isn't checked until you talk to your expert.</p>
+        <div id="review"></div>
+        <p class="form-msg" id="send-msg" role="alert"></p>
+      </section>
+
+      <div class="app-actions">
+        <button class="btn btn-secondary" type="button" id="back"><svg aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+        <button class="btn btn-primary" type="submit" id="next">Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+
+    <!-- DONE -->
+    <section class="done" id="done" hidden aria-labelledby="h-done">
+      <span class="done-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h1 id="h-done" tabindex="-1">Application sent</h1>
+      <p class="step-lede">Thanks, <span id="done-name"></span>. Your reference is <b id="done-ref"></b>. Keep it handy if you contact us.</p>
+      <p class="test-note" id="test-note" hidden>Test mode: submissions aren't connected yet, so this application was not sent anywhere. Set the form endpoint in <code>assets/js/config.js</code> before launch.</p>
+      <h2>What happens next</h2>
+      <ol class="timeline timeline-sm">
+        <li><span class="knob">1</span><div><p class="when">Within one business day</p><h3>Your expert contacts you</h3><p>They'll confirm your details and tell you which documents to send.</p></div></li>
+        <li><span class="knob">2</span><div><p class="when">With your permission</p><h3>One credit check</h3><p>Then your file goes to the lenders that fit.</p></div></li>
+        <li><span class="knob">3</span><div><p class="when">Usually one to three days</p><h3>Your options</h3><p>Side by side in plain language. You choose, with no obligation.</p></div></li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../">Back to home</a>
+        <a class="btn btn-secondary" href="../calculator/">Explore the calculator</a>
+      </div>
+    </section>
+  </div>
+</div>

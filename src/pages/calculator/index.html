@@ -1,0 +1,27 @@
+<!--{"title":"Mortgage calculator | Amortigage","description":"Canadian mortgage calculator: payments with semi-annual compounding, default insurance, accelerated payments, extra payments and a year-by-year amortization schedule.","nav":"calculator","scripts":["mortgage.js","calculator.js"]}-->
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Calculator</p>
+    <h1>Mortgage calculator</h1>
+    <p class="lede">Your payment, how fast you own your home, and what extra or accelerated payments save you. Built on Canadian rules: semi-annual compounding and default insurance included.</p>
+  </div>
+</section>
+
+<section class="band band-first" id="equity">
+  <div class="wrap">
+{{> equity}}
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pay it off sooner</h2>
+      <p>Same mortgage as above. Change how and how much you pay, and see the years you get back.</p>
+    </div>
+{{> planner}}
+  </div>
+</section>
+
+{{> cta}}
+{{> mbar}}

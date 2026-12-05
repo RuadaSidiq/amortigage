@@ -1,0 +1,20 @@
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="{{root}}assets/logo.png" alt="Amortigage" width="1164" height="211" loading="lazy">
+      <p>Mortgages, with the math shown.</p>
+      <ul class="foot-contact">
+        {{#site.phone}}<li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:{{site.phoneHref}}">{{site.phone}}</a></li>{{/site.phone}}
+        {{#site.email}}<li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/site.email}}
+        {{#site.hours}}<li><svg aria-hidden="true"><use href="#i-clock"/></svg>{{site.hours}}</li>{{/site.hours}}
+      </ul>
+    </div>
+    <nav aria-label="Mortgages"><h2>Mortgages</h2><a href="{{root}}mortgages/buying/">Buying a home</a><a href="{{root}}mortgages/refinancing/">Refinancing</a><a href="{{root}}mortgages/renewal/">Renewing</a><a href="{{root}}mortgages/home-equity/">Home equity line</a></nav>
+    <nav aria-label="Tools"><h2>Tools</h2><a href="{{root}}calculator/">Mortgage calculator</a><a href="{{root}}calculator/#plan">Payoff planner</a><a href="{{root}}mortgages/buying/#down">Down payment</a><a href="{{root}}mortgages/home-equity/#borrow">Equity you can borrow</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="{{root}}how-it-works/">How it works</a><a href="{{root}}faq/">Questions</a><a href="{{root}}contact/">Contact</a><a href="{{root}}apply/">Apply</a></nav>
+  </div>
+  <div class="wrap legal">
+    <p>{{#site.brokerage}}{{site.brokerage}}{{#site.licence}}, licence {{site.licence}}{{/site.licence}}. {{/site.brokerage}}{{#site.address}}{{site.address}}. {{/site.address}}Rates and estimates on this site are examples, not offers; your rate depends on your application and lender approval.</p>
+    <p><a href="{{root}}privacy/">Privacy</a> · Photos from Unsplash · © <span class="yr">2026</span> Amortigage</p>
+  </div>
+</footer>

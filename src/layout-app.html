@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amortigage">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{image}}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="{{root}}assets/mark.png">
+<link rel="apple-touch-icon" href="{{root}}assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{root}}assets/css/styles.css">
+</head>
+<body class="app-body">
+{{> icons}}
+<a class="skip" href="#main">Skip to content</a>
+<header class="app-nav">
+  <a class="brand" href="{{root}}" aria-label="Amortigage home"><img src="{{root}}assets/logo.png" alt="Amortigage" width="1164" height="211"></a>
+  <span class="app-safe"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private and secure</span>
+  <a class="btn btn-secondary btn-sm app-exit" href="{{root}}">Save and exit</a>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer class="app-foot">
+  <p>{{#site.brokerage}}{{site.brokerage}}{{#site.licence}} · Licence {{site.licence}}{{/site.licence}} · {{/site.brokerage}}<a href="{{root}}privacy/">Privacy</a> · <a href="{{root}}contact/">Need help?</a></p>
+</footer>
+<script src="{{root}}assets/js/site.js"></script>
+{{scripts}}
+</body>
+</html>

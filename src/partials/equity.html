@@ -1,0 +1,66 @@
+<div class="equity">
+      <div class="tray-card">
+        <form class="tray" id="tray" autocomplete="off" aria-label="Your mortgage">
+      <div class="slide">
+        <label for="price">Home price</label><output id="price-out" for="price">$650,000</output>
+        <input type="range" id="price" min="100000" max="2500000" step="5000" value="650000">
+      </div>
+      <div class="slide">
+        <label for="downp">Down payment</label><output id="down-out" for="downp">20% · $130,000</output>
+        <input type="range" id="downp" min="5" max="60" step="1" value="20">
+      </div>
+      <div class="slide">
+        <label for="rate">Interest rate</label><output id="rate-out" for="rate">4.29%</output>
+        <input type="range" id="rate" min="1" max="10" step="0.01" value="4.29">
+      </div>
+      <fieldset class="seg" id="years-seg">
+        <legend>Amortization</legend>
+        <label><input type="radio" name="years" value="15"><span>15 yrs</span></label>
+        <label><input type="radio" name="years" value="20"><span>20 yrs</span></label>
+        <label><input type="radio" name="years" value="25" checked><span>25 yrs</span></label>
+        <label><input type="radio" name="years" value="30"><span>30 yrs</span></label>
+      </fieldset>
+    </form>
+      </div>
+      <div class="stage" aria-live="polite">
+      <div class="stage-top">
+        <div class="own">
+          <span>You own</span>
+          <b id="own-pct">42%</b>
+        </div>
+        <p id="own-line"><strong id="year-lab">After year 10</strong> that's <strong id="own-amt">$276,000</strong> of a $650,000 home</p>
+      </div>
+      <div class="house-wrap">
+        <svg class="house" id="house" viewBox="0 0 490 390" role="img" aria-labelledby="own-line">
+        <defs>
+          <clipPath id="house-clip"><path id="house-shape" d="M200 20 380 172H350V372H50V172H20Z"/></clipPath>
+          <linearGradient id="g-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1f74d1"/></linearGradient>
+        </defs>
+        <rect x="282" y="58" width="32" height="90" fill="var(--h-body)" stroke="var(--h-line)" stroke-width="2"/>
+        <use href="#house-shape" fill="var(--h-body)"/>
+        <g clip-path="url(#house-clip)">
+          <g id="fill-g"><path id="wave" fill="url(#g-fill)"/></g>
+        </g>
+        <use href="#house-shape" fill="none" stroke="var(--h-line)" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="92" y="216" width="64" height="58" rx="3" fill="var(--h-cut)"/>
+        <rect x="244" y="216" width="64" height="58" rx="3" fill="var(--h-cut)"/>
+        <path d="M124 216v58M92 245h64M276 216v58M244 245h64" stroke="var(--h-body)" stroke-width="3"/>
+        <rect x="176" y="292" width="48" height="80" rx="2" fill="var(--h-cut)"/>
+        <circle cx="214" cy="334" r="3.5" fill="#ffc94d"/>
+        <path d="M20 372h340" stroke="var(--h-line)" stroke-width="2"/>
+        <g class="scale">
+          <path d="M400 372V20" stroke="var(--h-line)" stroke-width="1.5"/>
+          <path d="M394 372h12M394 284.5h8M394 197h12M394 109.5h8M394 22h12" stroke="var(--h-line)" stroke-width="1.5"/>
+          <text x="414" y="380">0%</text><text x="414" y="205">50%</text><text x="414" y="30">100%</text>
+          <path id="scale-mark" d="M386 0l-12 -7v14z" fill="#ffc94d"/>
+        </g>
+      </svg>
+      </div>
+      <input type="range" id="year" min="0" max="25" step="1" value="10" aria-label="Year of your mortgage">
+      <div class="scrub-ends"><span>Move-in day</span><span id="year-end">Year 25</span></div>
+      <div class="readout">
+        <div><span id="pay-lab">Monthly payment</span><b id="pay">$2,818</b></div>
+        <a class="btn btn-primary btn-sm" href="{{root}}apply/">Get this rate checked<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    </div>

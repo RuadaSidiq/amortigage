@@ -1,0 +1,59 @@
+<!--{"title":"Refinancing your mortgage | Amortigage","description":"Lower your rate, consolidate debt or take equity out of your home. See how much you could access and whether the break penalty is worth it.","nav":"mortgages","scripts":["mortgage.js","tools.js"]}-->
+<section class="hero page-hero">
+  <div class="hero-copy">
+    <p class="crumbs"><a href="../">Mortgages</a><span aria-hidden="true">/</span>Refinancing</p>
+    <h1>Refinance only when the numbers say so</h1>
+    <p class="lede">Lower your rate, roll high-interest debt into your mortgage, or fund a renovation. Your expert sets the break penalty beside the savings so you can see whether it's worth it.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../../apply/?goal=refi">Check if it's worth it</a>
+      <a class="btn btn-secondary" href="#access">See what you could access</a>
+    </div>
+    <ul class="hero-points"><li>Penalty and savings side by side</li><li>Up to 80% of your home's value</li></ul>
+  </div>
+  <figure class="hero-img hero-img-wide"><img src="../../assets/img/refinance.jpg" alt="Mortgage paperwork, a calculator and a pen" width="900" height="675" fetchpriority="high"></figure>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Why people refinance</h2></div>
+    <div class="feature-grid">
+      <div class="feature"><span class="feature-ic"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span><h3>A lower rate</h3><p>When rates have dropped enough that the savings beat the cost of breaking your current mortgage.</p></div>
+      <div class="feature"><span class="feature-ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Consolidate debt</h3><p>Replace credit card and loan payments with one mortgage payment at a much lower rate.</p></div>
+      <div class="feature"><span class="feature-ic"><svg aria-hidden="true"><use href="#i-key"/></svg></span><h3>Use your equity</h3><p>Renovations, a child's education, an investment property, or helping family with a down payment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="access">
+  <div class="wrap tool" data-tool="refi">
+    <div class="tool-copy">
+      <h2>How much could you access?</h2>
+      <p class="head-p">A refinance can usually go up to 80% of your home's value. Whatever is left after paying off your current mortgage is available to you.</p>
+      <p class="fine">Breaking a fixed mortgage early usually costs the greater of three months' interest or the interest rate differential. Ask your lender for your exact penalty; your expert will include it in the comparison.</p>
+    </div>
+    <form class="tool-card" autocomplete="off" onsubmit="return false">
+      <label class="field"><span>Home value today</span><span class="money"><input type="text" inputmode="numeric" name="value" value="800,000"></span></label>
+      <label class="field"><span>Mortgage balance</span><span class="money"><input type="text" inputmode="numeric" name="balance" value="420,000"></span></label>
+      <dl class="tool-out">
+        <div><dt>Maximum new mortgage (80%)</dt><dd data-out="max">$0</dd></div>
+        <div><dt>Your equity today</dt><dd data-out="equity">$0</dd></div>
+        <div class="tool-main"><dt>You could access up to</dt><dd data-out="avail">$0</dd></div>
+      </dl>
+      <p class="tool-note" data-out="note" role="status"></p>
+      <a class="btn btn-primary" href="../../apply/?goal=refi">Start my refinance</a>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap faq">
+    <div class="head"><h2>Refinancing questions</h2></div>
+    <div class="qa">
+      <details open><summary>Is it better to wait for my renewal?</summary><p>Often, yes: at renewal there's no penalty. If you're more than a year away and the rate gap or your debt costs are large, refinancing now can still come out ahead. Your expert will run both.</p></details>
+      <details><summary>Do I need an appraisal?</summary><p>Usually. The lender orders one to confirm your home's value, which sets how much you can borrow.</p></details>
+      <details><summary>Will my payment go up?</summary><p>If you borrow more, it can. Spreading the new amount over a fresh amortization can keep it close to what you pay now, at the cost of more interest overall.</p></details>
+    </div>
+  </div>
+</section>
+
+{{> cta}}
