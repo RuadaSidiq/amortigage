@@ -1,6 +1,6 @@
 # Amortigage
 
-Website and online mortgage application for Amortigage. Plain HTML, CSS and JavaScript, built into static pages by a small Node script (no dependencies) and hosted on GitHub Pages.
+Website and online mortgage application for Amortigage. Plain HTML, CSS and JavaScript, built into static pages by a small Node script (no dependencies) and hosted on Vercel.
 
 ## Pages
 
@@ -45,7 +45,7 @@ node build.mjs
 - `src/site.json` holds business details. Empty values are left off the site.
 - `assets/css/styles.css` holds all styles. `assets/js/` holds the scripts: `mortgage.js` (shared math), `calculator.js`, `tools.js`, `apply.js`, `contact.js`, `site.js` and `config.js`.
 
-Commit the rebuilt files; GitHub Pages serves the repository root at https://www.amortigage.com (the `CNAME` file sets the domain). To preview locally:
+Commit the rebuilt files. Vercel deploys the repository root to https://www.amortigage.com on every push to `main` (settings in `vercel.json`; no build step runs on Vercel). To preview locally:
 
 ```bash
 python3 -m http.server 8000
@@ -59,7 +59,7 @@ Then open http://localhost:8000/.
 2. **Add business details** in `src/site.json` (brokerage name, licence number, phone, email, address, hours), then run `node build.mjs`. They appear in the footer, the contact page and the application footer.
 3. **Have the privacy policy reviewed** by your lawyer or compliance officer. The current text is a plain-language draft.
 4. **Confirm the claims** match how you work: reply within one business day, single credit check, no cost to the client, rate holds of 90 to 120 days.
-5. **Domain:** the site runs at `www.amortigage.com`; `amortigage.com` redirects to it. DNS is at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME for `www` to `ruadasidiq.github.io`. If the domain ever changes, update `CNAME` and `url` in `src/site.json`, then rebuild.
+5. **Domain:** the site runs at `www.amortigage.com`; `amortigage.com` redirects to it. DNS is at GoDaddy: an A record for `@` to `76.76.21.21` and a CNAME for `www` to `cname.vercel-dns.com`. If the domain ever changes, update it in Vercel and `url` in `src/site.json`, then rebuild.
 
 ## Calculator notes
 
