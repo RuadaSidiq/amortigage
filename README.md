@@ -45,13 +45,13 @@ node build.mjs
 - `src/site.json` holds business details. Empty values are left off the site.
 - `assets/css/styles.css` holds all styles. `assets/js/` holds the scripts: `mortgage.js` (shared math), `calculator.js`, `tools.js`, `apply.js`, `contact.js`, `site.js` and `config.js`.
 
-Commit the rebuilt files; GitHub Pages serves the repository root. To preview locally, serve the parent folder so the `/amortigage/` path matches the live site:
+Commit the rebuilt files; GitHub Pages serves the repository root at https://www.amortigage.com (the `CNAME` file sets the domain). To preview locally:
 
 ```bash
-cd .. && python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/amortigage/.
+Then open http://localhost:8000/.
 
 ## Before launch
 
@@ -59,7 +59,7 @@ Then open http://localhost:8000/amortigage/.
 2. **Add business details** in `src/site.json` (brokerage name, licence number, phone, email, address, hours), then run `node build.mjs`. They appear in the footer, the contact page and the application footer.
 3. **Have the privacy policy reviewed** by your lawyer or compliance officer. The current text is a plain-language draft.
 4. **Confirm the claims** match how you work: reply within one business day, single credit check, no cost to the client, rate holds of 90 to 120 days.
-5. **Custom domain:** if you move off `ruadasidiq.github.io/amortigage`, update `url` and `base` in `src/site.json` and rebuild.
+5. **Domain:** the site runs at `www.amortigage.com`; `amortigage.com` redirects to it. DNS is at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME for `www` to `ruadasidiq.github.io`. If the domain ever changes, update `CNAME` and `url` in `src/site.json`, then rebuild.
 
 ## Calculator notes
 
